@@ -1,4 +1,5 @@
-# СИСТЕМА
+# SYSTEM
+
 games-util/game-device-udev-rules   -acl
 sys-auth/seatd                      server builtin
 sys-boot/grub                       mount
@@ -8,25 +9,30 @@ sys-libs/ncurses                    -minimal
 sys-libs/zlib                       minizip
 x11-base/xorg-server                xvfb -minimal
 x11-libs/libdrm                     video_cards_radeon
+app-shells/bash                      -pgo
+net-dns/dnsmasq                      script
 
+# AUDIO AND VIDEO
 
-# AUDIO & VIDEO
 media-libs/libvpx                    postproc
 media-libs/mesa                      proprietary-codecs
 media-sound/pulseaudio               -daemon
 media-video/ffmpeg                   vaapi amf x264 opus vpx xvid theora lame vorbis sdl
 media-video/obs-studio               fdk pipewire v4l wayland vaapi amf
 media-video/pipewire                 sound-server gstreamer jack-client pulseaudio
+media-video/ffmpeg-compat            x264
 
+# GRAPHICAL ENVIRONMENT
 
-# ГРАФИЧЕСКАЯ СРЕДА
 gui-apps/waybar                      niri experimental network tray
 gui-libs/wlroots                     vulkan
 gui-wm/dwl                           savedconfig vulkan
 x11-base/xwayland                    libei libseat
+x11-libs/gdk-pixbuf                  jpeg tiff
 media-fonts/nerdfonts                jetbrainsmono
 
-# ТУЛКИТЫ & БИБЛИОТЕКИ
+# TOOLKITS AND LIBRARIES
+
 dev-libs/boost                       nls
 dev-libs/xmlsec                      nss
 dev-qt/qt5compat                     icu
@@ -44,25 +50,31 @@ kde-frameworks/sonnet                qml
 media-libs/libsdl2                   gles2
 media-libs/opencv                    features2d contrib contribdnn
 kde-frameworks/prison                qml
+sci-physics/bullet                   double-precision
+net-libs/gnutls                      pkcs11 tools
+app-text/poppler                     qt6 nss
+app-text/poppler                     cairo
+app-text/xmlto                       text
 
+# HEAVY SOFTWARE AND OPTIMIZATION
 
-# ТЯЖЕЛЫЙ СОФТ И ОПТИМИЗАЦИЯ
 dev-lang/python                      pgo
 sys-devel/binutils                   pgo
 sys-devel/gcc                        pgo
 www-client/firefox                   pgo
 www-client/librewolf                 hwaccel pgo
 
+# INTERNET, MESSENGERS AND OFFICE
 
-# ИНТЕРНЕТ, МЕССЕНДЖЕРЫ И ОФИС
 app-office/libreoffice               -base
 net-im/telegram-desktop              -screencast
 net-im/vesktop-bin                   screencast
 media-libs/tg_owt                    -screencast
 
+# EDITORS AND VIRTUALIZATION
 
-# РАЗНОЕ И УТИЛИТЫ
 app-editors/neovim                   clipboard luaJIT nvimpager perl python ruby terminal
-app-text/xmlto                       text
-sci-physics/bullet                   double-precision
-app-shells/bash                      -pgo
+app-emulation/virt-manager           gui policykit spice opengl virgl usb usbredir
+app-emulation/qemu                   spice usb usbredir virgl
+app-emulation/spice                  gstreamer
+net-misc/spice-gtk                   usbredir
